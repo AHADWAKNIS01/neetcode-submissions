@@ -1,0 +1,33 @@
+class Solution:
+    def trap(self, height: List[int]) -> int:
+
+        #optimal approach:two pointer
+        n=len(height)
+        left=0
+        right=n-1
+        left_max=0
+        right_max=0
+        total=0
+
+        while left<right:
+            if height[left]<height[right]:
+                left_max=max(left_max,height[left])
+               
+                total+=left_max-height[left]
+                left+=1
+            else:
+                right_max=max(right_max,height[right])
+                
+                total+=right_max-height[right]
+                right-=1
+
+        return total
+
+            
+
+            
+
+
+
+
+        
